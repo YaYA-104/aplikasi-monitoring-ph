@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard Monitoring pH Tanah Berbasis IoT</title>
   <link rel="stylesheet" href="style.css" />
+  <script>
+    if (!localStorage.getItem("ph_current_user")) {
+      window.location.replace("login.html");
+    }
+  </script>
 </head>
-<body>
+<body data-page="dashboard">
   <header class="hero">
     <nav class="navbar">
       <div class="brand">
@@ -16,7 +21,11 @@
           <p>Dashboard IoT Pertanian Presisi</p>
         </div>
       </div>
-      <div class="nav-badge">ESP32 NodeMCU</div>
+      <div class="nav-actions">
+        <span class="nav-badge">ESP32 NodeMCU</span>
+        <span class="user-pill" id="currentUserLabel">User</span>
+        <button class="logout-btn" id="logoutBtn" type="button">Keluar</button>
+      </div>
     </nav>
 
     <section class="hero-content">
@@ -48,6 +57,14 @@
   </header>
 
   <main>
+    <section class="auth-info-card">
+      <div>
+        <p class="eyebrow">Akses Dashboard</p>
+        <h2>Dashboard ini aktif setelah pengguna login.</h2>
+        <p>Fitur login dan daftar dibuat untuk kebutuhan demo static site di GitHub dan Vercel. Akun tersimpan di browser pengguna menggunakan localStorage.</p>
+      </div>
+      <a class="btn btn-secondary" href="register.html">Tambah Akun</a>
+    </section>
     <section class="stats-grid" id="ringkasan">
       <article class="stat-card">
         <span class="icon">📊</span>
@@ -233,5 +250,6 @@
   <footer>
     <p>Dashboard Monitoring pH Tanah Berbasis IoT | Prototype Pertanian Presisi</p>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>
